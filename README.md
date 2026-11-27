@@ -1,5 +1,45 @@
-# An-Intrusion-Detection-System-using-Deep-Learning-models-on-UNSW_NB15dataset
-A Deep Learning Based Intrusion Detection System for IIoT Networks
+# An Intrusion Detection System using Deep Learning models on the UNSW-NB15 dataset
 
-In recent years, the advancements in the network and cloud technologies have led to the growth of the Internet of Things (IoT) in industrial sectors. The Industrial Internet of Things (IIoT) comprises many connected devices and service data. IIoT networks are inherently vulnerable to cyberattacks as they depend on the associated networks for data exchange and communication. Therefore, it accentuates the necessity for ensuring the security of the IIoT systems for uninterrupted services. Intrusion Detection Systems (IDS) are widely adopted as a promising solution to detect cyber threats and attacks on the Industrial Control Systems (ICS) and IIoT networks. The existing IDS approaches lack generalisation, and involve misclassification errors and high false alarm rates. Considering these issues, a “Hybrid CNN + LSTM”, deep learning-based IDS is designed to identify malicious activities from IIoT networks. The proposed “CNN + LSTM” employs a Convolution Neural Network (CNN) to identify the attack events and regular operations. The experiments are carried out using a benchmark datasets, UNSW-NB15 and the outcomes demonstrate the dominance of
-the proposed approach by achieving higher accuracy for the datasets respectively.
+A deep-learning intrusion detection system (IDS) for Industrial IoT (IIoT) networks, my CSE300 mini project
+(report: [C7_Batch_Mini_Project_CSE300.pdf](C7_Batch_Mini_Project_CSE300.pdf)).
+
+IIoT networks depend on the networks they exchange data over, which makes them easy targets. Existing IDS approaches
+generalise poorly and raise many false alarms. This project compares CNN, LSTM and hybrid CNN + LSTM models on the
+[UNSW-NB15](https://research.unsw.edu.au/projects/unsw-nb15-dataset) benchmark, for binary (normal vs. attack) and
+multi-class (attack category) detection.
+
+## Notebooks
+
+All in [`An Intrusion Detection System/`](<An Intrusion Detection System>):
+
+| Notebook | What it does | Saved result |
+|----------|--------------|--------------|
+| `UNSW_Preprocessing .ipynb` | Merges the training and testing sets, drops rows with no `service`, one-hot encodes the categorical features, min-max scales, keeps the features whose correlation with the label is above 0.3, and writes `bin_data.csv` and `multi_data.csv` | |
+| `UNSW__CNN__Binary_Class.ipynb` | 1-D CNN, binary | accuracy 0.96 |
+| `UNSW__CNN__Multi__Class.ipynb` | 1-D CNN, multi-class | test accuracy 0.95 |
+| `UNSW__LSTM__Binary__Class.ipynb`, `UNSW__LSTM-Binary.ipynb` | LSTM, binary | accuracy 0.96 |
+| `UNSW__LSTM__Multi__Class.ipynb` | LSTM, multi-class | |
+| `UNSW__CNN-LSTM__Binary&Multi__Class.ipynb` | Hybrid Conv1D + LSTM, binary and multi-class | |
+
+`plot.py` draws the training curves. `best_model_cnn.h5` and `lstm_best_model.h5` are saved models, and
+`le1_classes.npy` holds the attack-category label encoder's classes.
+
+## Data
+
+`NUSW-NB15_features.csv`, `UNSW_NB15_testing-set.csv` and the preprocessed `bin_data.csv` / `multi_data.csv` are
+included. `UNSW_NB15_training-set.csv` isn't (it's large): download it from the
+[UNSW-NB15 page](https://research.unsw.edu.au/projects/unsw-nb15-dataset) to rerun the preprocessing.
+
+## Run it
+
+```bash
+pip install tensorflow keras pandas numpy scikit-learn matplotlib jupyter
+cd "An Intrusion Detection System"
+jupyter notebook
+```
+
+The CNN multi-class notebook reads from `/content/` (Google Colab). Change that path to run it locally.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
